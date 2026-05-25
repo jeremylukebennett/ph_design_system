@@ -1,0 +1,215 @@
+/* =========================================================
+   PROSE
+   ---------------------------------------------------------
+   Typography for rendered Markdown content. Applies brand
+   type scale with documentation-friendly rhythm.
+   ========================================================= */
+
+.prose {
+  color: var(--ink-primary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-prose);
+  letter-spacing: var(--ls-tight);
+  max-width: 68ch;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+  color: var(--ink-primary);
+}
+
+.prose h1 {
+  font-size: var(--fs-h2); /* Demote: page already has an H1 */
+  margin-top: 2em;
+  margin-bottom: 0.35em;
+}
+
+.prose h2 {
+  font-size: var(--fs-h3);
+  margin-top: 2em;
+  margin-bottom: 0.35em;
+  padding-top: 0.2em;
+}
+
+.prose h3 {
+  font-size: var(--fs-h4);
+  margin-top: 1.6em;
+  margin-bottom: 0.3em;
+  font-weight: var(--fw-medium);
+}
+
+.prose h4 {
+  font-size: var(--fs-body);
+  margin-top: 1.4em;
+  margin-bottom: 0.2em;
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  font-size: 12px;
+}
+
+.prose p {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.prose p + p {
+  margin-top: 0.9em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--ink-primary);
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose strong {
+  font-weight: var(--fw-medium);
+  color: var(--ink-primary);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+/* Inline links inside rendered markdown content.
+   Per Decision 2026-05-08 — Link / Anchor Standard:
+   always-underlined at full strength, color shifts on hover.
+   Default theme (dark): --accent (gold) → --ph-gold-hover.
+   Light theme: --accent (navy) → --ph-navy-hover.
+   See /02-brand-system/components.md "Active standard: links". */
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--t-fast);
+}
+
+.prose a:hover {
+  color: var(--ph-gold-hover);
+}
+
+:root[data-theme="light"] .prose a:hover {
+  color: var(--ph-navy-hover);
+}
+
+.prose code {
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  background: var(--surface-code);
+  border: 1px solid var(--rule);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+/* Block code inside prose is routed through the shared .code-block
+   treatment by MarkdownBody; these rules keep any raw <pre> inside
+   .prose consistent with that look. */
+.prose pre {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--code-surface);
+  color: var(--ph-neutral-100);
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.prose blockquote {
+  margin: 1.2em 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--ph-gold);
+  background: var(--ph-gold-soft);
+  color: var(--ink-secondary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.prose blockquote > * {
+  margin: 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em 0;
+}
+
+/* Tables */
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose thead {
+  background: var(--surface-sunken);
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.prose th {
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody td code {
+  background: var(--surface-sunken);
+}
+
+/* Images */
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+}

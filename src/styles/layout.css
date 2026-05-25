@@ -1,0 +1,163 @@
+/* =========================================================
+   LAYOUT
+   ---------------------------------------------------------
+   Three-column app shell: sidebar / content / on-page TOC.
+   Collapses progressively at narrow widths.
+   ========================================================= */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app__sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel);
+  border-right: 1px solid var(--rule);
+}
+
+.app__main {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: var(--topbar-h) 1fr;
+}
+
+.app__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--topbar-h);
+  padding: 0 28px;
+  background: var(--topbar-bg);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.app__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--toc-w);
+  gap: 48px;
+  padding: 40px 48px 96px;
+  align-items: start;
+}
+
+.page {
+  min-width: 0;
+  max-width: var(--content-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page--wide {
+  max-width: 980px;
+}
+
+.page__header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+
+.page__eyebrow {
+  margin: 0 0 10px;
+}
+
+.page__title {
+  margin: 0 0 10px;
+  /* Caps at the brand H1 spec (3.5rem / 56px) on wide screens, scales
+     down gracefully on narrow ones so the hero doesn't overflow the
+     content column. Follows the same spirit as the brand's optional
+     responsive cap on Display (clamp 3rem–5rem). */
+  font-size: clamp(2rem, 5vw, var(--fs-h1));
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+}
+
+.page__lede {
+  margin: 0;
+  max-width: 58ch;
+  font-size: var(--fs-body-lg);
+  color: var(--ink-secondary);
+  line-height: var(--lh-prose);
+}
+
+.page__source {
+  margin-top: 20px;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+.page__source code {
+  background: var(--surface-code);
+  border: 1px solid var(--rule);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+}
+
+.app__toc {
+  position: sticky;
+  top: calc(var(--topbar-h) + 24px);
+  align-self: start;
+  max-height: calc(100vh - var(--topbar-h) - 48px);
+  overflow: auto;
+}
+
+/* Inline TOC disclosure for medium widths — spans the full content
+   column so the page body still sits on its own row below. */
+.app__toc-inline {
+  display: none;
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1200px) {
+  .app__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app__toc {
+    display: none;
+  }
+  .app__toc-inline {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  /* On true mobile, hide even the inline disclosure — scroll is fine
+     for the content lengths we ship. */
+  .app__toc-inline {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .app__sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .app__content {
+    padding: 28px 20px 72px;
+    gap: 32px;
+  }
+  .app__topbar {
+    padding: 0 20px;
+  }
+}

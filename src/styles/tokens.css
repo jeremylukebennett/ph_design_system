@@ -1,0 +1,168 @@
+/* =========================================================
+   TOKENS
+   ---------------------------------------------------------
+   - Brand tokens mirror /02-brand-system/ (immutable).
+   - Chrome tokens switch with [data-theme].
+   - Default theme is dark (navy page, raised-navy sidebar,
+     gold as interactive accent). Light is opt-in.
+   ========================================================= */
+
+:root {
+  /* ---------- Brand: typography (from /02-brand-system/) ---------- */
+  --font-family: "Roboto", Helvetica, Arial, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  --ls-tight: -0.02em;
+  --ls-wide: 0.05em;
+
+  --lh-heading: 1.1;
+  --lh-body: 1.3;
+  --lh-meta: 1.2;
+  --lh-prose: 1.3;
+
+  --fs-display: 5rem;
+  --fs-h1: 3.5rem;
+  --fs-h2: 2.25rem;
+  --fs-h3: 1.75rem;
+  --fs-h4: 1.25rem;
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-meta: 0.75rem;
+
+  /* ---------- Brand: palette (from /02-brand-system/colors.md) ---------- */
+  --ph-navy: #032a57;
+  --ph-navy-raised-1: #123d6b;
+  --ph-navy-raised-2: #164673;
+  --ph-navy-hover: #0a3a6a;
+
+  --ph-gold: #c9a961;
+  --ph-gold-hover: #b59657;
+  --ph-gold-border: rgba(201, 169, 97, 0.35);
+  --ph-gold-soft: rgba(201, 169, 97, 0.08);
+  --ph-gold-soft-strong: rgba(201, 169, 97, 0.14);
+
+  --ph-neutral-900: #1b2430;
+  --ph-neutral-800: #31404f;
+  --ph-neutral-700: #4a5b68;
+  --ph-neutral-600: #657784;
+  --ph-neutral-500: #84939c;
+  --ph-neutral-400: #a4afb2;
+  --ph-neutral-300: #c6cdca;
+  --ph-neutral-200: #e2e6e1;
+  --ph-neutral-100: #f4f3ee;
+  --ph-neutral-0:   #fcfbf8;
+
+  --ph-success: #10b981;
+  --ph-warning: #f59e0b;
+  --ph-error:   #ef4444;
+  --ph-info:    #3b82f6;
+
+  /* Status text on dark surfaces. `--ph-error` and `--ph-success`
+     remain structural (borders, icons, accents). The on-dark variants
+     are body-text-safe tones used for error messages, WCAG pass / fail
+     badges, and the USE / AVOID status pills on do/don't comparison
+     frames. Both reach ≥AA contrast on #123D6B.
+     - 2026-05-04 Error Color — Dark-Surface Text Variant
+     - 2026-05-04 Microsite Documentation Convention — Status Callout
+       Colors */
+  --ph-error-on-dark: #FCA5A5;
+  --ph-success-on-dark: #6EE7B7;
+
+  /* ---------- Immutable scale ---------- */
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --sidebar-w: 264px;
+  --toc-w: 220px;
+  --content-max: 740px;
+  --topbar-h: 56px;
+
+  --t-fast: 120ms ease;
+  --t: 180ms ease;
+
+  /* Code block surface is theme-independent: every code sample in the
+     app renders on the same near-black neutral-900 "terminal" surface,
+     regardless of whether the surrounding chrome is navy or light. */
+  --code-surface: var(--ph-neutral-900);
+}
+
+/* ---------- Default: DARK theme ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --surface-page:    var(--ph-navy);
+  --surface-panel:   var(--ph-navy-raised-1);
+  --surface-sunken:  var(--ph-navy-hover);
+  --surface-hover:   rgba(252, 251, 248, 0.06);
+  --surface-active:  rgba(201, 169, 97, 0.10);
+  --surface-code:    var(--ph-navy-raised-2);
+  --topbar-bg:       rgba(3, 42, 87, 0.82);
+
+  --ink-primary:   var(--ph-neutral-0);
+  --ink-secondary: rgba(252, 251, 248, 0.78);
+  --ink-muted:     rgba(252, 251, 248, 0.55);
+  --ink-subtle:    rgba(252, 251, 248, 0.38);
+
+  --rule-strong: rgba(252, 251, 248, 0.22);
+  --rule:        rgba(252, 251, 248, 0.11);
+  --rule-faint:  rgba(252, 251, 248, 0.05);
+
+  --accent:          var(--ph-gold);
+  --accent-hover:    var(--ph-gold-hover);
+  --accent-soft:     rgba(201, 169, 97, 0.28);
+  --accent-contrast: var(--ph-navy);
+
+  --highlight:      var(--ph-gold);
+  --highlight-soft: var(--ph-gold-soft-strong);
+
+  --mark-bg:  var(--ph-gold);
+  --mark-dot: var(--ph-navy);
+
+  --focus-ring: 0 0 0 3px rgba(201, 169, 97, 0.4);
+}
+
+/* ---------- LIGHT theme (opt-in via data-theme="light") ---------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-page:    var(--ph-neutral-0);
+  --surface-panel:   #ffffff;
+  --surface-sunken:  var(--ph-neutral-100);
+  --surface-hover:   rgba(27, 36, 48, 0.04);
+  --surface-active:  rgba(3, 42, 87, 0.06);
+  --surface-code:    var(--ph-neutral-100);
+  --topbar-bg:       rgba(252, 251, 248, 0.86);
+
+  --ink-primary:   var(--ph-neutral-900);
+  --ink-secondary: var(--ph-neutral-700);
+  --ink-muted:     var(--ph-neutral-500);
+  --ink-subtle:    var(--ph-neutral-400);
+
+  --rule-strong: var(--ph-neutral-300);
+  --rule:        var(--ph-neutral-200);
+  --rule-faint:  rgba(27, 36, 48, 0.06);
+
+  --accent:          var(--ph-navy);
+  --accent-hover:    var(--ph-navy-raised-1);
+  --accent-soft:     rgba(3, 42, 87, 0.28);
+  --accent-contrast: #ffffff;
+
+  --highlight:      var(--ph-gold);
+  --highlight-soft: var(--ph-gold-soft-strong);
+
+  --mark-bg:  var(--ph-navy);
+  --mark-dot: var(--ph-gold);
+
+  --focus-ring: 0 0 0 3px rgba(3, 42, 87, 0.22);
+}

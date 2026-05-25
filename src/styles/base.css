@@ -1,0 +1,190 @@
+/* =========================================================
+   BASE
+   ---------------------------------------------------------
+   Reset, body typography, focus defaults, utility primitives.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--surface-page);
+  color: var(--ink-primary);
+  font-family: var(--font-family);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-tight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Anchor jumps land below the sticky topbar instead of being hidden
+   under it. The 16px buffer keeps the heading visually clear of the
+   topbar's bottom rule. */
+html {
+  scroll-padding-top: calc(var(--topbar-h) + 16px);
+}
+
+/* Belt-and-suspenders: any element a JS scrollIntoView call targets
+   directly will also honor this offset, even if the scroll happens
+   through a nested scroller. */
+:where([id]) {
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-family-mono);
+  font-feature-settings: "liga" 0;
+}
+
+:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+/* Small utilities */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  background: var(--surface-panel);
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Theme switch transition ----------
+   Active only while a theme toggle is in flight: ThemeToggle adds
+   .ph-theme-animating to <html> and removes it once the fade finishes.
+   Scoping it this way keeps hover/focus transitions on their own (faster)
+   timing and avoids any fade on initial page load. */
+html.ph-theme-animating,
+html.ph-theme-animating *,
+html.ph-theme-animating *::before,
+html.ph-theme-animating *::after {
+  transition: background-color 280ms ease, color 280ms ease,
+    border-color 280ms ease, fill 280ms ease, stroke 280ms ease,
+    box-shadow 280ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ph-theme-animating,
+  html.ph-theme-animating *,
+  html.ph-theme-animating *::before,
+  html.ph-theme-animating *::after {
+    transition: none !important;
+  }
+}
+
+/* ---------- Section-arrival flash ----------
+   When a command-palette result (or any deep link) jumps the reader to
+   a specific section, App.tsx adds .ph-section-flash to the target so a
+   brief gold wash signals "this is the spot." The box-shadow ring pads
+   the wash a little beyond the heading box without affecting layout, so
+   it reads as a highlighted block rather than a thin strip. The class
+   is removed on animationend so it can re-fire on the next jump, and
+   the tint is derived from the existing --highlight token. */
+@keyframes ph-section-flash {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+  18% {
+    background-color: color-mix(in srgb, var(--highlight) 26%, transparent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--highlight) 26%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.ph-section-flash {
+  animation: ph-section-flash 1.6s ease-out;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-section-flash {
+    animation: none;
+  }
+}
