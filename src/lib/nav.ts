@@ -79,6 +79,12 @@ const reference: NavItem[] = [
     description: "Canva, PowerPoint, Word",
     bucket: "reference",
   },
+  {
+    path: "04-microsite/content/squarespace-guide.md",
+    label: "Squarespace guide",
+    description: "How the live site is built and maintained",
+    bucket: "reference",
+  },
 ];
 
 /** The full, ordered set of pages the microsite exposes. */
