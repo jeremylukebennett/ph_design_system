@@ -1,3 +1,4 @@
+import { publicAssetUrl } from "../lib/content";
 import { referenceNav } from "../lib/nav";
 import { buildHref } from "../lib/router";
 
@@ -23,13 +24,13 @@ export default function Sidebar({ currentPath, onNavigate }: SidebarProps) {
         >
           <img
             className="sidebar__wordmark sidebar__wordmark--light"
-            src="/logos/primary/logo-primary-white.svg"
+            src={publicAssetUrl("/logos/primary/logo-primary-white.svg") ?? ""}
             alt=""
             aria-hidden
           />
           <img
             className="sidebar__wordmark sidebar__wordmark--dark"
-            src="/logos/primary/logo-primary.svg"
+            src={publicAssetUrl("/logos/primary/logo-primary.svg") ?? ""}
             alt=""
             aria-hidden
           />

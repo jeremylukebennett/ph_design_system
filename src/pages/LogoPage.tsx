@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { DocumentRecord } from "../lib/content";
-import { logoAssets, type LogoAsset } from "../lib/content";
+import { logoAssets, publicAssetUrl, type LogoAsset } from "../lib/content";
 import { copyToClipboard } from "../lib/clipboard";
 import { findNavItem } from "../lib/nav";
 import { slugify } from "../lib/headings";
@@ -256,13 +256,13 @@ function ThemedWordmark({ width }: { width: number }) {
     <>
       <img
         className="themed-logo themed-logo--dark-fill"
-        src="/logos/primary/logo-primary.svg"
+        src={publicAssetUrl("/logos/primary/logo-primary.svg") ?? ""}
         alt=""
         style={{ width }}
       />
       <img
         className="themed-logo themed-logo--light-fill"
-        src="/logos/primary/logo-primary-white.svg"
+        src={publicAssetUrl("/logos/primary/logo-primary-white.svg") ?? ""}
         alt=""
         style={{ width }}
       />
@@ -275,13 +275,13 @@ function ThemedMark({ width }: { width: number }) {
     <>
       <img
         className="themed-logo themed-logo--dark-fill"
-        src="/logos/secondary/logo-mark.svg"
+        src={publicAssetUrl("/logos/secondary/logo-mark.svg") ?? ""}
         alt=""
         style={{ width, height: width }}
       />
       <img
         className="themed-logo themed-logo--light-fill"
-        src="/logos/secondary/logo-mark-light.svg"
+        src={publicAssetUrl("/logos/secondary/logo-mark-light.svg") ?? ""}
         alt=""
         style={{ width, height: width }}
       />
